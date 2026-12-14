@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{Full Name}} - Resume</title>
+  <style>
+    /* ============================================================
+       Swiss Minimalist STEM Resume Template (EN · A4 / US Letter)
+       For US/Canada roles, update ALL THREE in sync:
+         --page-width: 8.5in; --page-height: 11in; @page { size: letter; }
+       and verify with: export_pdf.py ... --paper letter
+       If changing --page-margin-*, sync the literal @page margin line.
+       ============================================================ */
+    :root {
+      --page-width: 210mm;
+      --page-height: 297mm;
+      --page-margin-y: 11mm;
+      --page-margin-x: 13.5mm;
+
+      --font-size: 9pt;
+      --line-height: 1.44;
+
+      --header-gap: 10pt;
+      --section-gap: 10pt;
+      --entry-gap: 9.5pt;
+      --project-gap: 5pt;
+      --bullet-gap: 2pt;
+      --skill-cat-width: 98pt;
+
+      --ink-strong: #000000;
+      --ink-sub: #1f1f1f;
+      --ink-body: #2b2b2b;
+      --ink-muted: #4a4a4a;
+      --ink-date: #666666;
+      --ink-tag: #777777;
+      --ink-marker: #999999;
+      --ink-sep: #b5b5b5;
+      --rule-strong: #111111;
+      --rule-subtle: #c8c8c8;
+    }
+
+    @page {
+      size: A4;
+      margin: 11mm 13.5mm;
+      margin: var(--page-margin-y) var(--page-margin-x);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: var(--ink-body);
+      background: #ececec;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      width: var(--page-width);
+      height: var(--page-height);
+      margin: 18px auto;
+      padding: var(--page-margin-y) var(--page-margin-x);
+      background: #ffffff;
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+      overflow: visible;
+    }
+
+    /* Continuous screen preview for 2+ page layouts; inspect final breaks in PDF */
+    .page.multi-page {
+      height: auto;
+      min-height: var(--page-height);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .page,
+      .page.multi-page {
+        width: auto;
+        height: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      li,
+      .edu-row,
+      .meta-list li,
+      .skills-grid li {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      li {
+        orphans: 2;
+        widows: 2;
+      }
+    }
+
+    /* Tier 1: Asymmetric Swiss minimalist header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12pt;
+      padding-bottom: 6pt;
+      margin-bottom: var(--header-gap);
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+
+    header h1 {
+      font-size: 18pt;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--ink-strong);
+      line-height: 1.1;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .contact {
+      font-size: 8.6pt;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .contact .dot {
+      margin: 0 5pt;
+      color: #b0b0b0;
+    }
+
+    /* Tier 1B: Section headings */
+    section {
+      margin-bottom: var(--section-gap);
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 9.4pt;
+      font-weight: 700;
+      color: var(--ink-strong);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      border-bottom: 0.75px solid var(--rule-subtle);
+      padding-bottom: 2.5pt;
+      margin-bottom: 6.5pt;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    /* Tier 2: Organization / Role entries */
+    .entry {
+      margin-bottom: var(--entry-gap);
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+      margin-bottom: 3.5pt;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .entry-header > :first-child,
+    .edu-row > :first-child,
+    .meta-list li > :first-child {
+      min-width: 0;
+    }
+
+    .company {
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+
+    .sep {
+      margin: 0 5pt;
+      color: var(--ink-sep);
+      font-weight: 400;
+    }
+
+    .role {
+      font-size: 9.1pt;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .date {
+      font-size: 8.5pt;
+      color: var(--ink-date);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tier 3: Sub-project blocks */
+    .project-block {
+      margin-top: var(--project-gap);
+      margin-bottom: var(--project-gap);
+    }
+
+    .entry-header + .project-block {
+      margin-top: 2.5pt;
+    }
+
+    .project-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+      margin-bottom: 2pt;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .sub-title {
+      font-size: 9.2pt;
+      font-weight: 600;
+      color: var(--ink-sub);
+      min-width: 0;
+    }
+
+    .sub-stack {
+      font-size: 8pt;
+      color: var(--ink-tag);
+      white-space: normal;
+      text-align: right;
+      flex-shrink: 1;
+    }
+
+    /* Tier 4: Bullets */
+    ul {
+      padding-left: 12pt;
+    }
+
+    li {
+      margin-bottom: var(--bullet-gap);
+      text-align: left;
+    }
+
+    li::marker {
+      color: var(--ink-marker);
+      font-size: 8pt;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Skills grid */
+    .skills-grid {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .skills-grid li {
+      margin-bottom: var(--bullet-gap);
+      display: flex;
+      align-items: baseline;
+    }
+
+    .skill-cat {
+      width: var(--skill-cat-width);
+      flex-shrink: 0;
+      font-weight: 600;
+      color: #111111;
+    }
+
+    .skill-val {
+      color: var(--ink-body);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    /* Optional: Patents / Publications / Standards */
+    .meta-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .meta-list li {
+      margin-bottom: var(--bullet-gap);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10pt;
+    }
+
+    .meta-tag {
+      font-weight: 600;
+      color: var(--ink-sub);
+      margin-right: 4pt;
+    }
+
+    /* Education */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+    }
+
+    .edu-row + .edu-row {
+      margin-top: 4pt;
+    }
+
+    .edu-school {
+      font-size: 9.6pt;
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+
+    .edu-meta {
+      font-size: 8.6pt;
+      color: #555555;
+      margin-top: 2pt;
+    }
+  </style>
+</head>
+<body>
+  <!-- Use class="page multi-page" when layout spans 2+ pages -->
+  <div class="page">
+    <header>
+      <h1>{{Full Name}}</h1>
+      <div class="contact">
+        {{Phone}}<span class="dot">·</span>{{Email}}<!-- Optional link (remove if unused): <span class="dot">·</span><a href="{{Profile URL}}">{{Link Label}}</a> -->
+      </div>
+    </header>
+
+    <section>
+      <h2>Experience</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div><span class="company">{{Company Name}}</span><span class="sep">·</span><span class="role">{{Role Title}}</span></div>
+          <div class="date">{{Employment Dates}}</div>
+        </div>
+
+        <div class="project-block">
+          <div class="sub-header">
+            <span class="sub-title">{{Flagship Project One}}</span>
+            <span class="sub-stack">{{Core Stack · Methods · Platform}}</span>
+          </div>
+          <ul>
+            <li>{{Verified engineering bullet one.}}</li>
+            <li>{{Verified engineering bullet two.}}</li>
+          </ul>
+        </div>
+
+        <div class="project-block">
+          <div class="sub-header">
+            <span class="sub-title">{{Flagship Project Two}}</span>
+            <span class="sub-stack">{{Core Stack · Methods · Platform}}</span>
+          </div>
+          <ul>
+            <li>{{Verified engineering bullet.}}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div><span class="company">{{Earlier Company}}</span><span class="sep">·</span><span class="role">{{Role Title}}</span></div>
+          <div class="date">{{Employment Dates}}</div>
+        </div>
+        <ul>
+          <li>{{Compressed transferable engineering achievement one.}}</li>
+          <li>{{Compressed transferable engineering achievement two.}}</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Optional section: uncomment for patents, publications, or standards; delete if unused
+    <section>
+      <h2>{{Publications & Patents}}</h2>
+      <ul class="meta-list">
+        <li>
+          <div><span class="meta-tag">[{{Type}}]</span>{{Title}} ({{Role / Authorship}}, {{Status or Identifier}})</div>
+          <div class="date">{{Year}}</div>
+        </li>
+      </ul>
+    </section>
+    -->
+
+    <section>
+      <h2>Technical Skills</h2>
+      <ul class="skills-grid">
+        <li><span class="skill-cat">{{Category One}}</span> <span class="skill-val">{{Evidence-backed tools, languages, or methods}}</span></li>
+        <li><span class="skill-cat">{{Category Two}}</span> <span class="skill-val">{{Evidence-backed systems, simulation, or processes}}</span></li>
+        <li><span class="skill-cat">{{Category Three}}</span> <span class="skill-val">{{Lab instrumentation, compliance standards, or validation tooling}}</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu-row">
+        <div><span class="edu-school">{{University Name}}</span><span class="sep">·</span><span class="role">{{Degree and Major}}</span></div>
+        <div class="date">{{Education Dates}}</div>
+      </div>
+      <!-- Optional metadata (languages, honors, GPA); remove line if unused -->
+      <div class="edu-meta">{{Optional Languages / Honors / GPA}}</div>
+    </section>
+  </div>
+</body>
+</html>

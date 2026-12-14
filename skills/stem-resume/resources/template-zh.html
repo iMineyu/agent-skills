@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{姓名}} - 简历</title>
+  <style>
+    /* ============================================================
+       Swiss Minimalist STEM Resume Template (ZH · A4)
+       Tune density ONLY via :root variables within safe thresholds
+       in references/layout-spec.md. If changing --page-margin-*,
+       keep the literal @page margin fallback line in sync.
+       ============================================================ */
+    :root {
+      --page-width: 210mm;
+      --page-height: 297mm;
+      --page-margin-y: 11mm;
+      --page-margin-x: 13.5mm;
+
+      --font-size: 9pt;
+      --line-height: 1.48;
+
+      --header-gap: 10pt;
+      --section-gap: 10pt;
+      --entry-gap: 9.5pt;
+      --project-gap: 5pt;
+      --bullet-gap: 2pt;
+      --skill-cat-width: 64pt;
+
+      --ink-strong: #000000;
+      --ink-sub: #1f1f1f;
+      --ink-body: #2b2b2b;
+      --ink-muted: #4a4a4a;
+      --ink-date: #666666;
+      --ink-tag: #777777;
+      --ink-marker: #999999;
+      --ink-sep: #b5b5b5;
+      --rule-strong: #111111;
+      --rule-subtle: #c8c8c8;
+    }
+
+    @page {
+      size: A4;
+      margin: 11mm 13.5mm;
+      margin: var(--page-margin-y) var(--page-margin-x);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: var(--ink-body);
+      background: #ececec;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      width: var(--page-width);
+      height: var(--page-height);
+      margin: 18px auto;
+      padding: var(--page-margin-y) var(--page-margin-x);
+      background: #ffffff;
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+      overflow: visible;
+    }
+
+    /* Continuous screen preview for 2+ page layouts; inspect final breaks in PDF */
+    .page.multi-page {
+      height: auto;
+      min-height: var(--page-height);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .page,
+      .page.multi-page {
+        width: auto;
+        height: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      li,
+      .edu-row,
+      .meta-list li,
+      .skills-grid li {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      li {
+        orphans: 2;
+        widows: 2;
+      }
+    }
+
+    /* Tier 1: Asymmetric Swiss minimalist header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12pt;
+      padding-bottom: 6pt;
+      margin-bottom: var(--header-gap);
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+
+    header h1 {
+      font-size: 18.5pt;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--ink-strong);
+      line-height: 1.1;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .contact {
+      font-size: 8.8pt;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .contact .dot {
+      margin: 0 6pt;
+      color: #b0b0b0;
+    }
+
+    /* Tier 1B: Section headings */
+    section {
+      margin-bottom: var(--section-gap);
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: var(--ink-strong);
+      letter-spacing: 1px;
+      border-bottom: 0.75px solid var(--rule-subtle);
+      padding-bottom: 2.5pt;
+      margin-bottom: 6.5pt;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    /* Tier 2: Organization / Role entries */
+    .entry {
+      margin-bottom: var(--entry-gap);
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+      margin-bottom: 3.5pt;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .entry-header > :first-child,
+    .edu-row > :first-child,
+    .meta-list li > :first-child {
+      min-width: 0;
+    }
+
+    .company {
+      font-size: 10.6pt;
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+
+    .sep {
+      margin: 0 5pt;
+      color: var(--ink-sep);
+      font-weight: 400;
+    }
+
+    .role {
+      font-size: 9.1pt;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .date {
+      font-size: 8.6pt;
+      color: var(--ink-date);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tier 3: Sub-project blocks */
+    .project-block {
+      margin-top: var(--project-gap);
+      margin-bottom: var(--project-gap);
+    }
+
+    .entry-header + .project-block {
+      margin-top: 2.5pt;
+    }
+
+    .project-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+      margin-bottom: 2pt;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .sub-title {
+      font-size: 9.1pt;
+      font-weight: 600;
+      color: var(--ink-sub);
+      min-width: 0;
+    }
+
+    .sub-stack {
+      font-size: 8.1pt;
+      color: var(--ink-tag);
+      white-space: normal;
+      text-align: right;
+      flex-shrink: 1;
+    }
+
+    /* Tier 4: Bullets */
+    ul {
+      padding-left: 12.5pt;
+    }
+
+    li {
+      margin-bottom: var(--bullet-gap);
+      text-align: left;
+    }
+
+    li::marker {
+      color: var(--ink-marker);
+      font-size: 8pt;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Skills grid */
+    .skills-grid {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .skills-grid li {
+      margin-bottom: var(--bullet-gap);
+      display: flex;
+      align-items: baseline;
+    }
+
+    .skill-cat {
+      width: var(--skill-cat-width);
+      flex-shrink: 0;
+      font-weight: 600;
+      color: #111111;
+    }
+
+    .skill-val {
+      color: var(--ink-body);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    /* Optional: Patents / Publications / Standards */
+    .meta-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .meta-list li {
+      margin-bottom: var(--bullet-gap);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10pt;
+    }
+
+    .meta-tag {
+      font-weight: 600;
+      color: var(--ink-sub);
+      margin-right: 4pt;
+    }
+
+    /* Education */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+    }
+
+    .edu-row + .edu-row {
+      margin-top: 4pt;
+    }
+
+    .edu-school {
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+
+    .edu-meta {
+      font-size: 8.7pt;
+      color: #555555;
+      margin-top: 2pt;
+    }
+  </style>
+</head>
+<body>
+  <!-- Use class="page multi-page" when layout spans 2+ pages -->
+  <div class="page">
+    <header>
+      <h1>{{姓名}}</h1>
+      <div class="contact">
+        {{手机号}}<span class="dot">·</span>{{邮箱}}<!-- 可选链接（无则删除）：<span class="dot">·</span><a href="{{个人链接URL}}">{{链接展示文本}}</a> -->
+      </div>
+    </header>
+
+    <section>
+      <h2>工作经历</h2>
+
+      <!-- 核心/近期经历：可按项目拆分 .project-block -->
+      <div class="entry">
+        <div class="entry-header">
+          <div><span class="company">{{公司名}}</span><span class="sep">·</span><span class="role">{{岗位名称}}</span></div>
+          <div class="date">{{起止年月}}</div>
+        </div>
+
+        <div class="project-block">
+          <div class="sub-header">
+            <span class="sub-title">{{核心项目一名称}}</span>
+            <span class="sub-stack">{{核心工具 · 方法 · 平台标签}}</span>
+          </div>
+          <ul>
+            <li>{{经核实的项目条目一}}</li>
+            <li>{{经核实的项目条目二}}</li>
+          </ul>
+        </div>
+
+        <div class="project-block">
+          <div class="sub-header">
+            <span class="sub-title">{{核心项目二名称}}</span>
+            <span class="sub-stack">{{核心工具 · 方法 · 平台标签}}</span>
+          </div>
+          <ul>
+            <li>{{经核实的项目条目}}</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 早期经历：压缩为高信号可迁移条目 -->
+      <div class="entry">
+        <div class="entry-header">
+          <div><span class="company">{{早期公司名}}</span><span class="sep">·</span><span class="role">{{岗位名称}}</span></div>
+          <div class="date">{{起止年月}}</div>
+        </div>
+        <ul>
+          <li>{{可迁移核心成果一}}</li>
+          <li>{{可迁移核心成果二}}</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 可选区块：专利、论文或标准成果（有真实成果时取消注释，无则整段删除）
+    <section>
+      <h2>{{专利与学术成果}}</h2>
+      <ul class="meta-list">
+        <li>
+          <div><span class="meta-tag">[{{成果类型}}]</span>{{成果名称}}（{{作者/发明人角色}}，{{状态或编号}}）</div>
+          <div class="date">{{年份}}</div>
+        </li>
+      </ul>
+    </section>
+    -->
+
+    <section>
+      <h2>专业技能</h2>
+      <ul class="skills-grid">
+        <li><span class="skill-cat">{{技能分类一}}</span> <span class="skill-val">{{与正文互相印证的技能项}}</span></li>
+        <li><span class="skill-cat">{{技能分类二}}</span> <span class="skill-val">{{与正文互相印证的技能项}}</span></li>
+        <li><span class="skill-cat">{{技能分类三}}</span> <span class="skill-val">{{与正文互相印证的技能项}}</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>教育背景</h2>
+      <div class="edu-row">
+        <div><span class="edu-school">{{学校名称}}</span><span class="sep">·</span><span class="role">{{专业与学历}}</span></div>
+        <div class="date">{{起止年月}}</div>
+      </div>
+      <!-- 可选附加信息（语言/荣誉/GPA，无则整行删除） -->
+      <div class="edu-meta">{{语言能力或关键荣誉}}</div>
+    </section>
+  </div>
+</body>
+</html>
